@@ -2,11 +2,11 @@
 // Escrito a partir de README.md, dist/app.mjs y tests/visuals.test.mjs.
 // Al añadir archivos a dist/, inclúyelos en ASSETS y cambia el nombre de CACHE.
 const PREFIX='aldia-';
-const CACHE='aldia-v3-11-publicada';
+const CACHE='aldia-v3-12-globo-del-dia';
 const ASSETS=[
  './','./index.html','./style.css','./brand-theme.css','./app.mjs','./core.mjs','./visuals.mjs','./manifest.webmanifest',
  './favicon-v3.png','./icon-192-v3.png','./icon-512-v3.png',
- './assets/monedin.webp','./assets/monedin-normal.webp','./assets/monedin-preocupado.webp','./assets/monedin-contento.webp','./assets/monedin-dormido.webp','./assets/monedin-sueno.webp','./assets/renewal-coin.webp',
+ './assets/fonts/inter.woff2','./assets/monedin.webp','./assets/monedin-normal.webp','./assets/monedin-preocupado.webp','./assets/monedin-contento.webp','./assets/monedin-dormido.webp','./assets/monedin-sueno.webp','./assets/renewal-coin.webp',
  './assets/brands/amazon.png','./assets/brands/netflix.png','./assets/brands/spotify.png','./assets/brands/prime.png',
  './assets/brands/disney.png','./assets/brands/hbo.svg','./assets/brands/youtube.png','./assets/brands/apple.png',
  './assets/brands/icloud.png','./assets/brands/google.png','./assets/brands/chatgpt.png','./assets/brands/claude.png',
