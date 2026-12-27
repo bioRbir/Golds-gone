@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f6f2e7"><meta name="robots" content="noindex, nofollow"><meta name="description" content="Tus suscripciones, en su sitio. Suscripciones, compras recurrentes y cuotas: qué pagas y cuándo."><link rel="icon" href="./favicon-v3.png" type="image/png"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192-v3.png"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./brand-theme.css"><title>Gold’s Gone · Suscripciones y pagos</title>
+<script>try{const t=localStorage.getItem('aldia-theme')||'system';document.documentElement.dataset.theme=t==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t}catch{}</script>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+<a href="#calendar" class="wordmark" aria-label="Gold’s Gone, calendario"><img class="brand-app-icon" src="./icon-192-v3.png" alt="" width="48" height="48"><span>Gold’s Gone</span></a>
+<nav aria-label="Navegación principal" id="desktop-nav"></nav>
+<div class="sidebar-bottom"><div class="privacy-icon" id="privacy-icon"></div><span>Guardado en este dispositivo</span><button class="text-button" data-action="settings">Ajustes y copias</button></div>
+</aside>
+<div class="main-wrap">
+<header class="topbar"><a href="#calendar" class="mobile-brand"><img src="./icon-192-v3.png" alt="" width="38" height="38"><span>Gold’s Gone</span></a><div class="top-actions"><button class="icon-button" id="theme-button" data-action="theme" aria-label="Cambiar tema"></button><button class="icon-button" id="settings-button" data-action="settings" aria-label="Abrir ajustes"></button><button class="primary top-add" data-action="add"><span>+</span> Añadir pago</button></div></header>
+<main id="main" tabindex="-1"></main>
+</div>
+</div>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Navegación móvil"></nav>
+<button class="floating-add" data-action="add" aria-label="Añadir pago">+</button>
+<dialog id="sheet"><div class="sheet-handle"></div><div id="sheet-body"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="./app.mjs"></script>
+</body></html>
