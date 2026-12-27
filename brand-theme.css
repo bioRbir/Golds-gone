@@ -83,3 +83,5 @@ button.demo-tag{min-height:36px;margin-bottom:14px}.page-heading button.demo-tag
 .flip-canvas{position:absolute;pointer-events:none;max-width:none}.flip-low{z-index:20}.flip-high{z-index:100}.flip-cover{position:absolute!important;inset:0 0 auto;margin:0;z-index:12;pointer-events:none}.flip-cover *{animation:none}.flip-shadow{z-index:14;will-change:opacity}.turning-back>.calendar-paper{visibility:hidden}
 .page-turning .treasury-coin img,.page-turning .monedin-figure img{animation-play-state:paused}
 .treasury-coin{position:relative}.treasury-coin img,.treasury-coin:hover img,.mood-dormido img,.mood-contento img{filter:none}.treasury-coin:before{content:'';position:absolute;left:14%;right:14%;bottom:-7px;height:12px;background:radial-gradient(closest-side,#74510b30,transparent)}
+/* 3.17: botones de avisos del móvil. */
+.alert-settings .switch-field+.secondary{margin-top:20px}.alert-settings .secondary{display:block;margin-bottom:12px}

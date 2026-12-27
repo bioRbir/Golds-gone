@@ -2,7 +2,7 @@
 // Escrito a partir de README.md, dist/app.mjs y tests/visuals.test.mjs.
 // Al añadir archivos a dist/, inclúyelos en ASSETS y cambia el nombre de CACHE.
 const PREFIX='aldia-';
-const CACHE='aldia-v3-14-aviso-oculto';
+const CACHE='aldia-v3-17-avisos';
 const ASSETS=[
  './','./index.html','./style.css','./brand-theme.css','./app.mjs','./core.mjs','./visuals.mjs','./manifest.webmanifest',
  './favicon-v3.png','./icon-192-v3.png','./icon-512-v3.png',
