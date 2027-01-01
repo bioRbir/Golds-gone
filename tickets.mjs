@@ -46,6 +46,8 @@ function findStore(rows,stores){const lines=rows.map(r=>` ${productKey(r.text)} 
  for(const s of stores){const k=productKey(s);if(k&&lines.some(l=>k.length<4?l.trim()===k:l.includes(` ${k} `)))return s}
  for(const r of rows){const m=/^(.*[A-ZÑ]{3}.*?)[\s.,]+(?:S\s?\.?\s?[LA]\s?\.?(?:\s?[UL]\s?\.?)?|C\s?\.\s?B\s?\.?|S\s?\.?\s?COOP.*)$/.exec(plain(r.text).trim());if(m)return clean(r.text.trim().slice(0,m[1].length)).toLocaleLowerCase('es').replace(/(^|[\s-])\p{L}/gu,c=>c.toLocaleUpperCase('es')).slice(0,80)}
  return ''}
+/** El nombre que encabeza el ticket cuando no lleva S.L. ni se conoce: lo primero que no sea dirección, teléfono, fecha ni saludo. */
+function topName(rows){for(const r of rows.slice(0,3)){const t=plain(r.text).trim();if(t.replace(/[^A-ZÑ]/g,'').length<4||/\d{3}/.test(t)||/^(C\s?\/|CALLE|CL\b|AVD?A?\b|AVENIDA|PLAZA|PZA|PASEO|CTRA|TE?LE?F?\b|TELEFONO|[CN]\.?I\.?F|FACTURA|FACT\b|TICKET|TIQUET|RECIBO|MESA|FECHA|HORA|GRACIAS|BIENVENID|HOLA|WWW|HTTP|CAMARER|SALA|CLIENTE|COPIA|OP\b|CAJA|NUM)/.test(t))continue;return clean(r.text.trim()).toLocaleLowerCase('es').replace(/(^|[\s-])\p{L}/gu,c=>c.toLocaleUpperCase('es')).slice(0,80)}return ''}
 /** «0,35REPOSTERIA»: el peso va pegado delante del nombre. */
 const weightFirst=/^([\dOQ]{1,2})\s?[.,:;]\s?(\d{2,3})\s?(?=[A-ZÑ]{3})/;
 
@@ -58,12 +60,15 @@ function times(t){const m=timesRow.exec(t);if(!m)return null;const [qty,unit]=m[
 export function readTicket(rows,{names=[],known=[],stores=[],whole=true}={}){
  const list=rows.map(r=>({...r,text:String(r.text||'').trim()})).filter(r=>r.text).sort((a,b)=>a.y-b.y),result={store:'',date:null,total:null,items:[],sum:0};if(!list.length)return result;
  const all=list.map(r=>plain(r.text).replace(/\s/g,'')),left=Math.min(...list.map(r=>r.x)),right=Math.max(...list.map(r=>r.x2)),width=right-left;
- if(all.some(t=>near(t.slice(0,9),'MERCADONA')<=2))result.store='Mercadona';else if(all.some(t=>/^IMP\.?\(/.test(t)||/UNITIMP/.test(t)))result.store='Mercadona';
+ if(all.some(t=>near(t.slice(0,9),'MERCADONA')<=2))result.store='Mercadona';else if(all.some(t=>t.replace(/\D/g,'').includes('46103834')))result.store='Mercadona';
  result.date=findDate(list);
  const letters=r=>plain(r.text).replace(/[^A-Z]/g,''),head=list.find(r=>{const t=letters(r);return near(t.slice(0,11),'DESCRIPCION')<=3&&t.length>=8})
   // Otras tiendas titulan «Uds. ARTICULO … PRECIO IMPORTE».
   ||list.find(r=>/^(UDS?|UNID|CANT|CTD)?(ARTICULO|PRODUCTO|CONCEPTO)/.test(letters(r))&&list.some(o=>Math.abs(o.y-r.y)<r.h&&/PRECIO|IMPORTE|PVP/.test(letters(o))));
- if(!result.store)result.store=findStore(list.filter(r=>head?r.y<head.y:r.y<list[0].y+(list.at(-1).y-list[0].y)*.35),stores);
+ const above=list.filter(r=>head?r.y<head.y-head.h*.3:r.y<list[0].y+(list.at(-1).y-list[0].y)*.35);if(!result.store)result.store=findStore(above,stores);
+ if(!result.store&&head){const name=topName(above);
+  // Con la cabecera típica de Mercadona solo vale como pista si arriba no pone otro nombre: muchos bares llevan también «Imp.» y «P. Unit».
+  const typical=near(letters(head).slice(0,11),'DESCRIPCION')<=3&&all.some(t=>/UNIT/.test(t))&&all.some(t=>/IMP\.?\(/.test(t));result.store=typical&&(!name||near(plain(name).replace(/\s/g,'').slice(0,9),'MERCADONA')<=4)?'Mercadona':name}
  const isTotal=t=>/^T[O0Q]TA[LI1]/.test(t),priced=r=>priceOf(r)!==null&&/\d{3}|\d\D{1,3}\d/.test(r.text),totals=list.filter((r,i)=>isTotal(all[i])&&(!head||r.y>head.y)),cards=list.filter((r,i)=>/^TARJE|^EFECTI|^BIZUM/.test(all[i]));
  const lone=list.filter(r=>r.x>left+width*.5&&priced(r)),beside=n=>{const h=Math.max(n.h,20),y=n.y2+(n.y2-n.y)/Math.max(1,n.x2-n.x)*30;return lone.filter(p=>p.x>n.x2-h&&Math.abs(p.y-y)<h*1.1).sort((a,b)=>Math.abs(a.y-y)-Math.abs(b.y-y))[0]};
  let end=Infinity;for(const t of [...totals,...cards].sort((a,b)=>a.y-b.y)){end=Math.min(end,t.y-t.h*.35);const p=beside(t);if(p){result.total=priceOf(p);const again=[...totals,...cards].filter(o=>o!==t).map(beside).filter(Boolean).map(x=>readPrice(x.text)),votes=[p,...(p.other||[]).map(text=>({text}))].map(x=>readPrice(x.text)).filter(v=>v!==null);const both=again.find(v=>votes.includes(v));if(both!==undefined)result.total=both;break}}
