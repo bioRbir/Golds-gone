@@ -2,7 +2,7 @@
 // Escrito a partir de README.md, dist/app.mjs y tests/visuals.test.mjs.
 // Al añadir archivos a dist/, inclúyelos en ASSETS y cambia el nombre de CACHE.
 const PREFIX='aldia-';
-const CACHE='aldia-v3-28-sitios';
+const CACHE='aldia-v3-29-regalo';
 // El lector de tickets pesa mucho: se baja la primera vez que se usa y se queda guardado. Si cambia, cambia este nombre.
 const READER='aldia-lector-1';
 const ASSETS=[
